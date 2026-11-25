@@ -1,0 +1,20 @@
+---
+- name: Set svlans on switches
+  hosts: komutatori
+  gather_facts: false
+
+  tasks:
+    - name: create vlan
+      cisco.ios.ios_vlans:
+        config:
+          - vlan_id: 10
+            name: USERS
+          - vlan_id: 20
+            name: GUEST
+          - vlan_id: 30
+            name: ADMIN
+        state: merged
+
+    - name: Save running config to startup config
+      cisco.ios.ios_config:
+        save_when: always

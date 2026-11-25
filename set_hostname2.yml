@@ -1,0 +1,17 @@
+---
+- name: Change hostname on switches
+  hosts: komutatori
+  gather_facts: false
+
+  tasks:
+    - name: Set switch hostname
+      cisco.ios.ios_hostname:
+        config:
+          hostname: ManiSwitch
+        state: merged
+
+    - name: Save running config to startup config
+      cisco.ios.ios_config:
+        save_when: always
+
+
