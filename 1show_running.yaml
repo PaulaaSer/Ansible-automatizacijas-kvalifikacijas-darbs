@@ -1,0 +1,15 @@
+---
+- name: Show running configuration on switches
+  hosts: komutatori
+  gather_facts: false
+
+  tasks:
+    - name: Show running configuration
+      cisco.ios.ios_command:
+        commands:
+          - show running-config
+      register: running_config
+
+    - name: Print running configuration
+      ansible.builtin.debug:
+        var: running_config.stdout_lines #msg teksts un var "mainigais"

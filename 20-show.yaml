@@ -1,0 +1,18 @@
+---
+- name: Show information on switches
+  hosts: komutatori
+  gather_facts: false
+
+  tasks:
+    - name: Show version
+      cisco.ios.ios_command:
+        commands:
+          - show version
+    - name: Show interfaces
+      cisco.ios.ios_command:
+        commands:
+          - show interfaces
+    - name: Show IP route
+      cisco.ios.ios_command:
+        commands:
+          - show ip route

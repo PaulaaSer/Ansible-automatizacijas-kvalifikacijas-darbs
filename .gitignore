@@ -1,5 +1,6 @@
-*~
 *.retry
-*vault*.yml
 __pycache__/
-
+*.pyc
+.vault_pass
+*.pem
+id_rsa*

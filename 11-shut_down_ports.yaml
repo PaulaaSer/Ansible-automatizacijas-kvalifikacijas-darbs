@@ -1,0 +1,12 @@
+---
+- name: Administratively shut down unused ports on Cisco IOS
+  hosts: komutatori
+  gather_facts: false
+
+  tasks:
+    - name: Shut down unused ports (0/38-47)
+      cisco.ios.ios_config:
+        parents: interface range GigabitEthernet0/38 - 47
+        lines:
+          - shutdown
+          - description UNUSED - shutdown by Ansible

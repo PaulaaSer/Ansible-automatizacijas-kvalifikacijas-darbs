@@ -1,0 +1,21 @@
+---
+- name: Disable CDP globally on Cisco switches
+  hosts: komutatori
+  gather_facts: false
+
+  tasks:
+    - name: Disable CDP globally
+      cisco.ios.ios_config:
+        lines:
+          - no cdp run
+
+    - name: Verify CDP is disabled
+      cisco.ios.ios_command:
+        commands:
+          - show cdp
+      register: cdp_status
+      failed_when: false
+
+    - name: Print CDP status output
+      ansible.builtin.debug:
+        var: cdp_status.stdout_lines

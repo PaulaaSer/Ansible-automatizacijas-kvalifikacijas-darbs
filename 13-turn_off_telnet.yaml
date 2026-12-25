@@ -1,0 +1,29 @@
+---
+- name: Disable Telnet on Cisco switches (SSH only)
+  hosts: komutatori
+  gather_facts: false
+
+  vars:
+    vty_lines: "line vty 0 4"
+
+  tasks:
+    - name: Allow only SSH on VTY lines
+      cisco.ios.ios_config:
+        parents: "{{ vty_lines }}"
+        lines:
+          - transport input ssh
+          - login local
+
+    - name: Verify VTY transport configuration
+      cisco.ios.ios_command:
+        commands:
+          - show running-config | section line vty
+      register: vty_cfg
+
+    - name: Print VTY configuration
+      ansible.builtin.debug:
+        var: vty_cfg.stdout_lines
+
+    - name: Save running config to startup config
+      cisco.ios.ios_config:
+        save_when: always

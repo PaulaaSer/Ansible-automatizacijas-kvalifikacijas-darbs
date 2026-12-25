@@ -1,0 +1,68 @@
+# ---
+# - name: Set time on switches
+#   hosts: komutatori
+#   gather_facts: false
+
+#   tasks:
+#     - name: Configure time
+#       cisco.ios.ios_config:
+#         config:
+#           - clock timezone EET 2 0
+#           - clock summer-time EEST recurring last Sun Mar 3:00 last Sun Oct 4:00
+#           - ntp server
+
+
+
+# ---
+# - name: Get current time from Linux Ansible host
+#   hosts: sw1
+#   gather_facts: true
+
+#   tasks:
+#     - name: Format Cisco clock set command from Linux clock
+#       asible.builtin.set_fact:
+#         cisco_clock_cmd: "clock set {{ ansible_date_time.time }} {{ ansible_date_time.day | int }} {{ ansible_date_time.month }} {{ ansible_date_time.year }}"
+
+#     - name: show clock
+#       cisco.ios.ios_command:
+#         commands:
+#           - show clock
+#       register: show_clock
+
+#     - name: Print show clock 
+#       ansible.builtin.debug:
+#         var: show_clock.stdout_lines #vajag smuk'ak
+# 
+# ---
+# - name: Get current time from Linux Ansible host
+  # hosts: sw1
+  # gather_facts: true
+# 
+  # tasks:
+    # - name: Format Cisco clock set command from Linux clock
+      # ansible.builtin.set_fact:
+        # cisco_clock_cmd: "clock set {{ ansible_date_time.time }} {{ ansible_date_time.day | int }} {{ ansible_date_time.month }} {{ ansible_date_time.year }}"
+# 
+    # - name: Show generated Cisco command
+      # ansible.builtin.debug:
+        # msg: "{{ cisco_clock_cmd }}"
+# 
+# - name: Push Linux clock time to Cisco switches
+  # hosts: switches
+  # gather_facts: false
+# 
+  # tasks:
+    # - name: Set clock on switch using Linux control node time
+      # cisco.ios.ios_command:
+        # commands:
+          # - "{{ hostvars['localhost']['cisco_clock_cmd'] }}"
+# 
+    # - name: Verify switch clock
+      # cisco.ios.ios_command:
+        # commands:
+          # - show clock
+      # register: sw_clock
+# 
+    # - name: Print switch clock output
+      # ansible.builtin.debug:
+        # var: sw_clock.stdout_lines

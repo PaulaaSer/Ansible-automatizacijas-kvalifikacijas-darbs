@@ -1,0 +1,29 @@
+---
+- name: Delete configuration on switches
+  hosts: komutatori
+  gather_facts: false
+
+  tasks:
+    #hostname
+    - name: Remove custom hostname (restores default Switch)
+      cisco.ios.ios_config:
+        lines:
+          - no hostname
+
+    #Banner MOTD
+    
+    #vlans
+
+
+    #bgp
+    - name: Delete BGP configuration
+      cisco.ios.ios_config:
+        config:
+          - no router bgp 65000
+
+    #Spanning Tree Protocol
+    
+
+    - name: Save running config when modified
+      cisco.ios.ios_config:
+        save_when: modified

@@ -1,0 +1,27 @@
+---
+- name: Enable and verify Spanning Tree on Cisco switches
+  hosts: komutatori
+  gather_facts: false
+
+  vars:
+    stp_mode: rapid-pvst
+
+  tasks:
+    - name: Set Spanning Tree mode
+      cisco.ios.ios_config:
+        lines:
+          - "spanning-tree mode {{ stp_mode }}"
+
+    - name: Verify Spanning Tree summary
+      cisco.ios.ios_command:
+        commands:
+          - show spanning-tree summary
+      register: stp_summary
+
+    - name: Print Spanning Tree summary
+      ansible.builtin.debug:
+        var: stp_summary.stdout_lines
+
+    - name: Save running config to startup config
+      cisco.ios.ios_config:
+        save_when: always

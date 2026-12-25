@@ -1,0 +1,13 @@
+#baneris ka nepiedero'si lietotaji nevar pieslegties
+---
+- name: Set warning banner to switches
+  hosts: komutatori
+  gather_facts: false
+
+  tasks:
+    - name: set login banner
+      cisco.ios.ios_banner:
+        banner: motd
+        text: |
+          Tikai autorizetiem lietotajiem
+        state: present
